@@ -1,0 +1,32 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Índice de brigadistas | Memorias de un Brigadista</title><style>:root{--green:#233e32;--cream:#f7f4ed;--beige:#ece7dc;--gold:#b78d4b;--ink:#202821}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:20px/1.6 Arial,sans-serif}header{background:var(--green);color:white;padding:35px max(24px,calc((100vw - 1080px)/2))}h1{font:700 clamp(32px,5vw,44px)/1.2 Georgia,serif;margin:8px 0}main{max-width:1080px;margin:auto;padding:35px 22px 80px}.eyebrow{color:#e3c592;font-weight:bold;letter-spacing:.12em;font-size:16px}label{display:block;font-weight:700;margin-bottom:10px}input{width:100%;padding:17px 20px;border:2px solid #718478;border-radius:6px;font:inherit;background:#fff}input:focus{outline:3px solid var(--gold)}#count{margin:20px 0}#results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:16px}.person{background:#fff;border:1px solid #d6d1c6;border-left:6px solid var(--gold);padding:22px;border-radius:4px}.person h2{font:700 26px/1.3 Georgia,serif;margin:0 0 8px}.num{font-weight:bold;color:#41594c}.detail{background:var(--beige);padding:25px;margin-top:25px;border-radius:5px}.detail h2{font:700 32px Georgia,serif}button{background:var(--gold);border:0;border-radius:4px;padding:13px 20px;font:700 19px Arial;cursor:pointer;color:#17251b}button:focus{outline:3px solid #243e32}footer{background:var(--green);color:white;padding:22px;text-align:center}@media(max-width:600px){body{font-size:20px}.person h2{font-size:24px}} .search-row{display:flex;flex-direction:column;gap:16px;align-items:center}.search-row input{width:100%;flex:none}.search-row button{min-width:190px;padding:16px 30px}@media(max-width:600px){.search-row button{width:100%}}</style></head><body><header><div class="eyebrow">MEMORIA DOCUMENTAL · BRIGADA 2506</div><h1>Índice de brigadistas</h1><p>Consulta por nombre, apellidos o número.</p></header><main><label for="search">Buscar un brigadista</label><div class="search-row"><input id="search" type="search" placeholder="Nombre, apellidos o número" autocomplete="off"><button id="buscar" type="button">Buscar</button></div><p id="count" aria-live="polite"></p><section id="results" aria-label="Resultados"></section><section id="detail" class="detail" hidden></section></main><footer>Memorias de un Brigadista · Archivo histórico</footer><script>
+let catalog=[];
+fetch('./catalogo.json', {cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(data=>{catalog=data}).catch(err=>{count.textContent='No se pudo cargar el catálogo. Inténtelo de nuevo.';console.error(err)});
+const normalize=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const results=document.getElementById('results'),detail=document.getElementById('detail'),count=document.getElementById('count'),search=document.getElementById('search');
+function show(p){
+ detail.hidden=false;detail.replaceChildren();
+ const h=document.createElement('h2');h.textContent=p.nombre_indice;detail.append(h);
+ for(const [key,value] of [['Número',p.numero],['Nombre completo',p.nombre],['Función',p.funcion],['Unidad',p.unidad],['Clasificación',p.clasificacion]]){
+  if(value!==null&&value!==undefined&&value!==''){const line=document.createElement('p');const b=document.createElement('strong');b.textContent=key+': ';line.append(b,document.createTextNode(value));detail.append(line)}
+ }
+ const h3=document.createElement('h3');h3.textContent='Referencia (MLA)';detail.append(h3);
+ const ref=document.createElement('p');ref.textContent='“Miembros de los teams de infiltración.” Sitio web personal de Vicente Blanco Capote, n.º 2503.';detail.append(ref);
+ detail.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function render(){
+ const q=normalize(search.value.trim());results.replaceChildren();detail.hidden=true;
+ if(!q){count.textContent='';return}
+ const tokens=q.split(/\s+/).filter(Boolean);
+ if(!catalog.length){count.textContent='Cargando catálogo. Inténtelo nuevamente.';return}
+ const matches=catalog.filter(p=>{const hay=normalize([p.nombre,p.nombre_indice,p.numero].join(' '));return tokens.every(t=>hay.includes(t))});
+ count.textContent=matches.length===1?'1 resultado':matches.length+' resultados';
+ if(matches.length===1){show(matches[0]);return}
+ for(const p of matches){const card=document.createElement('article');card.className='person';
+ const h=document.createElement('h2');h.textContent=p.nombre_indice;
+ const num=document.createElement('p');num.className='num';num.textContent=p.numero==null?'':'N.º '+p.numero;
+ const btn=document.createElement('button');btn.type='button';btn.textContent='Ver ficha';btn.addEventListener('click',()=>show(p));
+ card.append(h,num,btn);results.append(card)}
+}
+document.getElementById('buscar').addEventListener('click',render);
+search.addEventListener('keydown',e=>{if(e.key==='Enter')render()});
+</script></body></html>
