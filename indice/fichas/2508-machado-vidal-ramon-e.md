@@ -1,0 +1,11 @@
+# Machado Vidal, Ramon E.
+
+**Número:** 2508
+
+**Nombre completo:** Ramon E. Machado Vidal
+
+**Clasificación:** Miembro de los teams de infiltración
+
+## Referencia (MLA)
+
+“Miembros de los teams de infiltración.” *Sitio web personal de Vicente Blanco Capote*, n.º 2503.
