@@ -1,0 +1,13 @@
+# CASIELLES MARCOS, JOSE F
+
+**Número:** 00241-N
+
+**Nombre completo:** JOSE F CASIELLES MARCOS
+
+**Función:** LANCHAS DESEMBARCO
+
+**Unidad:** MARINA OPERACION MARTE
+
+## Referencia (MLA)
+
+“Miembros de la Brigada de Asalto 2506.” *Sitio web personal de Vicente Blanco Capote*, n.º 2503.
