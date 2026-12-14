@@ -1,0 +1,11 @@
+# CAPESTANY IZQUIERDO, FERNANDO
+
+**Número:** 3764
+
+**Nombre completo:** FERNANDO CAPESTANY IZQUIERDO
+
+**Unidad:** BON5
+
+## Referencia (MLA)
+
+“Miembros de la Brigada de Asalto 2506.” *Sitio web personal de Vicente Blanco Capote*, n.º 2503.
