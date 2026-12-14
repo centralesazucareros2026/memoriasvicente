@@ -1,4 +1,5 @@
 # CAVERO PRIETO, R.P. CIPRIANO
+image: /indice/fotos/cipriano-cavero.jpg
 
 ![Fotografía de Cipriano Cavero](../../fotos/cipriano-cavero.jpg)
 
