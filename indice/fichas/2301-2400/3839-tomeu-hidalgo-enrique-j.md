@@ -1,0 +1,11 @@
+# TOMEU HIDALGO, ENRIQUE J
+
+**Número:** 3839
+
+**Nombre completo:** ENRIQUE J TOMEU HIDALGO
+
+**Unidad:** BRIG CO JEF
+
+## Referencia (MLA)
+
+“Miembros de la Brigada de Asalto 2506.” *Sitio web personal de Vicente Blanco Capote*, n.º 2503.
