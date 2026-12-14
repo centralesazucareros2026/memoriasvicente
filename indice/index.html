@@ -3,7 +3,28 @@ let catalog=[];
 fetch('./catalogo.json', {cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(data=>{catalog=data}).catch(err=>{count.textContent='No se pudo cargar el catálogo. Inténtelo de nuevo.';console.error(err)});
 const normalize=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const results=document.getElementById('results'),detail=document.getElementById('detail'),count=document.getElementById('count'),search=document.getElementById('search');
+let detailRequest=0;
+async function loadPhoto(p, requestId){
+ if(!p.archivo)return;
+ try{
+  const mdUrl=new URL(p.archivo,location.href);
+  const response=await fetch(mdUrl,{cache:'no-store'});
+  if(!response.ok)return;
+  const md=await response.text();
+  const match=md.match(/!\[([^\]]*)\]\(([^)]+)\)/) || md.match(/^image:\s*(\S+)/m);
+  if(!match)return;
+  const photoPath=match[2] || match[1];
+  const photoUrl=new URL(photoPath,mdUrl);
+  if(photoUrl.origin!==location.origin || requestId!==detailRequest || detail.hidden)return;
+  const img=document.createElement('img');
+  img.src=photoUrl.href;img.alt='Fotografía de '+p.nombre;
+  img.style.cssText='display:block;max-width:240px;max-height:320px;width:auto;height:auto;object-fit:contain;margin:16px 0;border-radius:4px';
+  img.onerror=()=>img.remove();
+  const heading=detail.querySelector('h2');heading.after(img);
+ }catch(err){console.warn('No se pudo cargar la fotografía',err)}
+}
 function show(p){
+ const requestId=++detailRequest;
  detail.hidden=false;detail.replaceChildren();
  const h=document.createElement('h2');h.textContent=p.nombre_indice;detail.append(h);
  for(const [key,value] of [['Número',p.numero],['Nombre completo',p.nombre],['Función',p.funcion],['Unidad',p.unidad],['Clasificación',p.clasificacion]]){
@@ -11,10 +32,11 @@ function show(p){
  }
  const h3=document.createElement('h3');h3.textContent='Referencia (MLA)';detail.append(h3);
  const ref=document.createElement('p');ref.textContent='“Miembros de los teams de infiltración.” Sitio web personal de Vicente Blanco Capote, n.º 2503.';detail.append(ref);
+ loadPhoto(p,requestId);
  detail.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function render(){
- const q=normalize(search.value.trim());results.replaceChildren();detail.hidden=true;
+ const q=normalize(search.value.trim());results.replaceChildren();detail.hidden=true;++detailRequest;
  if(!q){count.textContent='';return}
  const tokens=q.split(/\s+/).filter(Boolean);
  if(!catalog.length){count.textContent='Cargando catálogo. Inténtelo nuevamente.';return}
